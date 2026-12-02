@@ -138,5 +138,6 @@ int main() {//AI assisted
 }
 
 //Lai palaistu kodu terminālī iekopēt
-//g++ -std=c++17 main.cpp funkcijas.cpp datubaze.cpp sqlite3.o -o dotadb.exe
-//un tad ./dotadb.exe
+// cd c++
+// g++ -std=c++17 main.cpp funkcijas.cpp datubaze.cpp sqlite3.o -o dotadb.exe
+// un tad ./dotadb.exe
