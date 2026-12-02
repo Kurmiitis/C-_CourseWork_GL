@@ -11,7 +11,7 @@ sqlite3 *db;
 ofstream *exportFile=nullptr;
 int savedNumber=0;
 
-
+//AI assisted
 //===================================================
 //SQL
 //===================================================

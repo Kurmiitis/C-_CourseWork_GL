@@ -8,7 +8,7 @@
 #include "sqlite3.h"
 using namespace std;
 
-//from datubaze.cpp
+//datubaze.cpp
 extern sqlite3 *db;
 extern ofstream *exportFile;
 extern int savedNumber;
@@ -81,6 +81,7 @@ string today_Text(){
 }
 
 //reads date, Enter = today
+//ai assisted
 string read_Date(string prompt){
     string s;
     while (true){
