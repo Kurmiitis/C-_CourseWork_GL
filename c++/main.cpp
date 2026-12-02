@@ -2,34 +2,11 @@
 // Library: SQLite (sqlite3.h / sqlite3.c)
 
 #include <iostream>
-#include <string>
-#include "sqlite3.h"
+#include "dota.h"
 using namespace std;
 
-//from datubaze.cpp
-extern sqlite3 *db;
-void create_Tables();
 
-//funkcijas.cpp
-int read_Number(string prompt, int min, int max);
-void add_Hero();
-void add_ExampleHeroes();
-void list_Heroes();
-void delete_Hero();
-void add_Game();
-void list_Games();
-void change_Game();
-void delete_Game();
-void show_Summary();
-void show_HeroStatistics();
-void show_BestHeroes();
-void export_Games();
-
-
-//===================================================
-//MENUS
-//===================================================
-
+//=======MENUS start
 void hero_Menu(){
     int choice=-1;
     while (choice!=0){
@@ -92,30 +69,29 @@ void statistics_Menu() {
         cout<<"0) Back\n";
         choice= read_Number("\nChoice: ", 0, 3);
 
-        if (choice==1){ 
+        if (choice==1){
             show_Summary();
         }
-        else if (choice==2){ 
+        else if (choice==2){
             show_HeroStatistics();
         }
-        else if (choice==3){ 
+        else if (choice==3){
             show_BestHeroes();
         }
     }
 }
+//=======MENUS end
 
 
-//===================================================
-//MAIN
-//===================================================
 
-int main() {//AI assisted
+//=======MAIN start
+int main() {//AI assisted start
     //opens dota.db
     if (sqlite3_open("dota.db", &db) != SQLITE_OK) {
         cout<<"\n!!Error!!: cannot open the database.";
         return 1;
     }
-    create_Tables();
+    create_Tables();//AI assisted end
 
     int choice = -1;
     while (choice != 0){
@@ -136,6 +112,9 @@ int main() {//AI assisted
     sqlite3_close(db);
     return 0;
 }
+//=======MAIN end
+
+
 
 //Lai palaistu kodu terminālī iekopēt
 // cd c++

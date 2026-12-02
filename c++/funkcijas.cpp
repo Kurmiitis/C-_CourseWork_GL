@@ -5,29 +5,14 @@
 #include <string>
 #include <cctype>
 #include <ctime>
-#include "sqlite3.h"
+#include "dota.h"
 using namespace std;
 
-//datubaze.cpp
-extern sqlite3 *db;
-extern ofstream *exportFile;
-extern int savedNumber;
-
-int print_Row(void*, int columns, char** values, char**);
-int write_Row(void*, int columns, char** values, char**);
-int save_Number(void*, int, char** values, char**);
-bool run_Sql(string sql);
-int count_Rows(string sql);
-bool hero_Exists(string name);
-string game_Select();
-void create_Tables();
 
 
-//===================================================
-//INPUT
-//===================================================
 
-// reads number between min and max
+//=======INPUT start
+//min and max
 int read_Number(string prompt, int min, int max){
     int n;
     while (true){
@@ -72,6 +57,7 @@ string read_Name(string prompt){
     }
 }
 
+//ai assisted start
 //todays date as YYYY-MM-DD
 string today_Text(){
     time_t now=time(nullptr);
@@ -81,7 +67,6 @@ string today_Text(){
 }
 
 //reads date, Enter = today
-//ai assisted
 string read_Date(string prompt){
     string s;
     while (true){
@@ -106,7 +91,7 @@ string read_Date(string prompt){
         }
         cout<<"\n!!Error!!: use the format YYYY-MM-DD.";
     }
-}
+}//AI assited end
 
 string choose_Type(){
     cout<<"\n1) Strength  2) Agility  3) Intelligence  4) Universal";
@@ -123,12 +108,11 @@ string choose_Attack(){
     if (a==1) return "Melee";
     return "Ranged";
 }
+//=======INPUT end
 
 
-//===================================================
-//HEROES
-//===================================================
 
+//=======HEROES start
 void add_Hero() {
     string name = read_Name("Hero name: ");
     if (hero_Exists(name)){
@@ -183,12 +167,11 @@ void delete_Hero(){
     run_Sql("DELETE FROM heroes WHERE name = '" + name + "' COLLATE NOCASE;");
     cout << "\nHero deleted.";
 }
+//=======HEROES end
 
 
-//===================================================
-//GAMES
-//===================================================
 
+//=======GAMES start
 void add_Game(){
     string hero=read_Name("Hero name: ");
     if (!hero_Exists(hero)){
@@ -248,13 +231,13 @@ void delete_Game(){
         cout<<"\nGame deleted.";
     }
 }
+//=======GAMES end
 
 
-//===================================================
-//STATISTICS
-//===================================================
 
-// false if there are no games yet
+
+//=======STATISTICS start
+//false ja nav game
 bool have_Games(){
     if (count_Rows("SELECT COUNT(*) FROM games;")==0){
         cout<<"\n!!Error!!: there are no games yet.";
@@ -295,18 +278,17 @@ void show_BestHeroes(){
     }
     int minGames=read_Number("Minimum games per hero (1-50): ", 1, 50);
     cout << "\nHero | Games | Win rate\n";
-    // HAVING leaves only heroes with enough games
     run_Sql("SELECT heroes.name, COUNT(*), "
             "CAST(ROUND(SUM(games.won) * 100.0 / COUNT(*)) AS INTEGER) || ' %' "
             "FROM games JOIN heroes ON heroes.id = games.hero_id "
             "GROUP BY heroes.id HAVING COUNT(*) >= " + to_string(minGames) +
             " ORDER BY SUM(games.won) * 1.0 / COUNT(*) DESC, COUNT(*) DESC LIMIT 3;");
 }
+//=======STATISTICS end
 
-//===================================================
-//EXPORT
-//===================================================
 
+
+//=======EXPORT start
 //saves all games to games.csv
 void export_Games(){ //AI made
     ofstream file("games.csv");
@@ -328,3 +310,4 @@ void export_Games(){ //AI made
     }
     exportFile = nullptr;
 }
+//======EXPORT end

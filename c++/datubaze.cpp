@@ -4,19 +4,15 @@
 #include <fstream>
 #include <string>
 #include <cstdlib>
-#include "sqlite3.h"
+#include "dota.h"
 using namespace std;
 
 sqlite3 *db;
 ofstream *exportFile=nullptr;
 int savedNumber=0;
 
-//AI assisted
-//===================================================
-//SQL
-//===================================================
-
-// called for every row that SELECT returns
+//AI assisted start
+//called for every row that SELECT returns
 int print_Row(void*, int columns, char** values, char**){
     for (int i=0; i<columns; i++){
         if (i>0){
@@ -45,9 +41,11 @@ int write_Row(void*, int columns, char** values, char**){
     *exportFile<<"\n";
     return 0;
 }
+//ai assisted end
+
 
 //saves first column as number (for COUNT)
-int save_Number(void*, int, char** values, char**){
+int save_Number(void*, int, char**values, char**){
     if (values[0]!=nullptr) {
         savedNumber=atoi(values[0]);
     }
@@ -66,7 +64,7 @@ bool run_Sql(string sql){
     return true;
 }
 
-//SELECT COUNT(*), returns the number
+//returns number
 int count_Rows(string sql){
     savedNumber=0;
     sqlite3_exec(db, sql.c_str(), save_Number, nullptr, nullptr);
@@ -87,7 +85,7 @@ string game_Select(){
            "FROM games JOIN heroes ON heroes.id = games.hero_id ";
 }
 
-// makes tables if they dont exist
+//makes tables if dont exist
 void create_Tables() {
     run_Sql("CREATE TABLE IF NOT EXISTS heroes ("
             "id INTEGER PRIMARY KEY AUTOINCREMENT, "
